@@ -1,5 +1,13 @@
 # ASCII MOG — Image to ASCII Art & Animation Studio
 
+## Live Site
+
+**[Open ASCII MOG Live: https://acii-mog.vercel.app](https://acii-mog.vercel.app)**
+
+Try it directly in your browser—no installation, account, or sign-in required. Just open [https://acii-mog.vercel.app](https://acii-mog.vercel.app), drop or paste any image, tune the ASCII characters and animations, and export.
+
+---
+
 **ASCII MOG** (`ASCII MOG • Image to ASCII Studio`) is a zero-dependency, 100% browser-local creative studio that turns photos, illustrations, and graphics into full-color ASCII art and seamless animated loops.
 
 Everything runs directly in your browser using vanilla HTML5, CSS3, Canvas 2D, and Web Media APIs—no backend servers, no external npm dependencies, no build step, no accounts, and no API keys. Your images never leave your device.
@@ -8,6 +16,7 @@ Everything runs directly in your browser using vanilla HTML5, CSS3, Canvas 2D, a
 
 ## Table of Contents
 
+- [Live Site](#live-site)
 - [About the Site](#about-the-site)
 - [Features at a Glance](#features-at-a-glance)
 - [How to Use ASCII MOG](#how-to-use-ascii-mog)
@@ -26,6 +35,7 @@ Everything runs directly in your browser using vanilla HTML5, CSS3, Canvas 2D, a
 - [Running Locally](#running-locally)
 - [Deploying to Vercel](#deploying-to-vercel)
 - [Browser Compatibility & Privacy](#browser-compatibility--privacy)
+- [License](#license)
 
 ---
 
@@ -214,6 +224,7 @@ ascii-mog/
 │   └── hosting.json       # Static hosting directory configuration (`dist`)
 ├── vercel.json            # Vercel zero-build static hosting config (`outputDirectory: "dist"`)
 ├── .gitignore             # Excludes `.vercel`, OS artifacts, and logs
+├── LICENSE                # MIT License
 └── README.md              # Full documentation, usage guide, workflows & deployment
 ```
 
@@ -257,3 +268,9 @@ vercel --prod
 
 - **100% Local Processing**: No images, frames, or user data are ever uploaded to a server.
 - **Video Export**: Requires browser support for `HTMLCanvasElement.prototype.captureStream` and `MediaRecorder` (`video/webm;codecs=vp9`, `vp8`, `video/webm`, or `video/mp4`). Browsers without `MediaRecorder` canvas support automatically disable the Video option while keeping GIF and all other formats active.
+
+---
+
+## License
+
+This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
