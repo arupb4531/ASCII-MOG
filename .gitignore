@@ -1,0 +1,8 @@
+# Vercel local deployment metadata
+.vercel
+
+# OS and editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

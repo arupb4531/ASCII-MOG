@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Turn your photos into colored ASCII art and animated loops, right in your browser.">
+  <meta name="theme-color" content="#0c0d12">
+  <title>ASCII MOG • Image to ASCII Studio</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="art.js" defer></script>
+  <script src="export.js" defer></script>
+  <script src="studio.js" defer></script>
+</head>
+<body>
+  <header class="top"><div class="wrap topline">
+    <a class="brand" href="#"><span class="mark" aria-hidden="true">A_</span> ASCII<span class="accent">MOG</span></a>
+    <span class="privacy"><i></i> Processing on this device</span>
+  </div></header>
+  <main class="wrap">
+    <div class="intro">
+      <h1>Reality, rewritten<br>in <em>characters.</em></h1>
+      <p>Turn images into full-color ASCII art. Tune the details, set the characters in motion, and export your work.</p>
+    </div>
+    <div class="workspace" id="studio">
+      <aside class="rail" aria-label="Image and rendering controls">
+        <section class="panel source-panel">
+          <div class="bar"><h2><span class="symbol" aria-hidden="true">⇧</span> Source image</h2></div>
+          <div class="body">
+            <input id="file" class="sr" type="file" tabindex="-1" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp,image/svg+xml,.bmp">
+            <button id="drop" class="drop" type="button"><span class="upload-icon" aria-hidden="true">⇧</span><strong>Drop or browse</strong><small>PNG, JPG, WEBP, GIF, BMP, SVG</small><small>Paste from clipboard · Max 25 MB</small></button>
+            <div class="file-row"><span id="source-name">saturn.png</span><button id="sample" class="text-btn" type="button">Use demo</button></div>
+            <p id="source-status" role="status" hidden></p>
+          </div>
+        </section>
+        <section class="panel render-panel">
+          <div class="bar"><h2><span class="symbol" aria-hidden="true">≡</span> Rendering</h2><button id="reset" class="text-btn" type="button">Reset</button></div>
+          <div class="body controls">
+            <label class="field" for="color">Color mode<select id="color"><option value="rgb">Original RGB</option><option value="gray">Grayscale</option><option value="green">Terminal green</option><option value="amber">Amber</option><option value="neon">Cyberpunk</option><option value="invert">Inverted</option></select></label>
+            <label class="field" for="ramp">Character set<select id="ramp"><option value="standard">Standard</option><option value="fine">Fine detail</option><option value="blocks">Blocks</option><option value="binary">Binary</option><option value="custom">Custom</option></select></label>
+            <label class="field" id="custom-field" hidden>Custom characters<input id="custom" type="text" maxlength="64" value=" .:-=+*#%@" autocomplete="off"></label>
+            <label class="slider"><span>Character density <output id="density-v"></output></span><input id="density" type="range" min="32" max="240" value="150"></label>
+            <label class="slider"><span>Font size <output id="font-v"></output></span><input id="font" type="range" min="7" max="24" value="12"></label>
+            <label class="slider"><span>Brightness <output id="brightness-v"></output></span><input id="brightness" type="range" min="-70" max="70" value="0"></label>
+            <label class="slider"><span>Contrast <output id="contrast-v"></output></span><input id="contrast" type="range" min="-70" max="70" value="0"></label>
+            <label class="checkbox"><input id="transparent" type="checkbox"> Transparent output</label>
+          </div>
+        </section>
+      </aside>
+      <div class="editor">
+        <section class="panel preview-panel" aria-label="Live preview">
+          <div class="bar preview-bar"><h2><span class="live-dot"></span> Live preview</h2>
+            <div class="segmented" aria-label="Preview view">
+              <button data-view="ascii" aria-pressed="true">ASCII</button><button data-view="original" aria-pressed="false">Original</button><button data-view="split" aria-pressed="false">Compare</button>
+            </div>
+          </div>
+          <div class="stage" id="stage">
+            <div class="stage-art" id="stage-art">
+              <canvas id="preview" role="img" aria-label="Converted ASCII artwork"></canvas>
+              <canvas id="original" role="img" aria-label="Original source artwork" hidden></canvas>
+              <div class="divider" id="divider" hidden aria-hidden="true"></div>
+            </div>
+            <span class="stage-tag" id="stage-tag">RGB / ASCII</span>
+            <button id="fullscreen" class="square" type="button" aria-label="Toggle full-screen preview" title="Full screen">⛶</button>
+          </div>
+          <label class="compare slider" id="compare-control" hidden><span>Compare split <output id="compare-v">50%</output></span><input id="compare" type="range" min="0" max="100" value="50"></label>
+          <div class="bar preview-info"><span id="source-info"></span><span id="grid-info"></span></div>
+        </section>
+        <section class="panel animation-panel">
+          <div class="bar"><h2><span class="symbol" aria-hidden="true">∿</span> Animation</h2><button id="play" class="outline compact" type="button" disabled>Play</button></div>
+          <div class="body animation-controls">
+            <label class="field">Effect<select id="effect"><option value="still">Still</option><option value="wave">Wave</option><option value="scan">Scanline</option><option value="glitch">Glitch</option><option value="pulse">Pulse</option><option value="scatter">Scatter &amp; reassemble</option><option value="decode">Decode</option></select></label>
+            <label class="slider"><span>Speed <output id="speed-v"></output></span><input id="speed" type="range" min="0.5" max="2" step="0.1" value="1" disabled></label>
+            <label class="slider"><span>Intensity <output id="intensity-v"></output></span><input id="intensity" type="range" min="10" max="100" value="55" disabled></label>
+            <label class="slider timeline"><span>Timeline <output id="timeline-v">0.00 s</output></span><input id="timeline" type="range" min="0" max="999" value="0" disabled></label>
+          </div>
+        </section>
+        <section class="panel export">
+          <div class="bar"><h2><span class="symbol" aria-hidden="true">⇩</span> Export</h2><span id="export-dims"></span></div>
+          <div class="body">
+            <div class="export-controls">
+              <label class="field">Output width<select id="size"><option value="480">480 px</option><option value="720">720 px</option><option value="960" selected>960 px</option><option value="1280">1280 px</option><option value="1920">1920 px</option></select></label>
+              <label class="field">Format<select id="format"><option value="png">PNG image</option><option value="jpg">JPG image</option><option value="webp">WebP image</option><option value="gif">GIF animation</option><option value="video">Video</option><option value="txt">Plain text</option><option value="html">Colored HTML</option></select></label>
+              <button id="download" class="primary" type="button"><span aria-hidden="true">⇩</span> Download PNG</button>
+              <button id="cancel" class="outline" type="button" hidden>Cancel</button>
+            </div>
+            <p id="status" role="status" hidden></p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="wrap"><span>ASCII<span class="accent">MOG</span></span><span>Images stay in your browser.</span></footer>
+</body>
+</html>
+
