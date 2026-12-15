@@ -1,0 +1,3 @@
+dist/** linguist-vendored=false
+dist/** linguist-generated=false
+dist/** linguist-detectable=true
